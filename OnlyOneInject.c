@@ -70,7 +70,7 @@ int main() {
 			printf("[*] Enter the file .bin for encryption: \n");
 			scanf("%s", FileInput);
 			ReadRawFile(FileInput, &sPayload, &pPayload);
-			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sizeof(pPayload));
+			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sPayload);
 
 			printf("[*] You Need that print the encrypted payload?\n");
 			printf("[1] YES\n");
@@ -110,7 +110,7 @@ int main() {
 		printf("You need encrypt Shellcode, Select 1: [1]RC4 or [2]XOR? \n");
 		scanf("%d", &encrypt);
 		if (encrypt == 1) {
-			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sizeof(pPayload));
+			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sPayload);
 		}
 		else{
 			GenerateRandomBytes(&key, 1);
@@ -123,7 +123,7 @@ int main() {
 		getchar();
 
 		if (encrypt == 1) {
-			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sizeof(pPayload));
+			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sPayload);
 		}
 		else {
 			Xor_Encrypted(pPayload, sPayload, key);
@@ -151,7 +151,7 @@ int main() {
 		printf("You need encrypt Shellcode, Select 1: [1]RC4 or [2]XOR? \n");
 		scanf("%d", &encrypt);
 		if (encrypt == 1) {
-			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sizeof(pPayload));
+			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sPayload);
 		}
 		else {
 			GenerateRandomBytes(&key, 1);
@@ -165,7 +165,7 @@ int main() {
 		printf("[*] Press Enter to Continue [*]\n");
 		getchar();
 		if (encrypt == 1) {
-			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sizeof(pPayload));
+			Rc4Function(Rc4Key, pPayload, sizeof(Rc4Key), sPayload);
 		}
 		else {
 			Xor_Encrypted(pPayload, sPayload, key);
